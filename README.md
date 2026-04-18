@@ -1,6 +1,46 @@
 # 🎙️ Debrief.ai — Interview Rejection Analysis System
 
-AI-powered interview coaching: upload audio → get instant feedback on clarity, depth, STAR method, filler words, and hiring probability.
+AI-powered interview coaching platform that analyzes your spoken answers and gives **instant, actionable feedback** on communication, structure, and hiring readiness.
+
+---
+
+## 🚨 Problem
+
+Many candidates get rejected from interviews without understanding **why**.
+They lack feedback on:
+
+- Communication clarity
+- Answer structure (STAR method)
+- Confidence & filler words
+
+---
+
+## 💡 Solution
+
+**Debrief.ai** helps candidates improve by:
+
+- 🎧 Uploading interview audio responses
+- 🧠 Using AI to analyze speech & structure
+- 📊 Providing detailed feedback + hiring probability
+
+---
+
+## ✨ Key Features
+
+- 🎤 Audio-based interview analysis
+- 🧠 AI-powered feedback (Mock + OpenAI modes)
+- 📊 Hiring probability score
+- 🔍 Filler word detection
+- ⭐ STAR method evaluation
+- 📁 History dashboard (track improvement)
+
+---
+
+## 🖼️ Demo Flow
+
+```
+Upload Audio → AI Analysis → Feedback Dashboard → Improve → Repeat
+```
 
 ---
 
@@ -9,137 +49,148 @@ AI-powered interview coaching: upload audio → get instant feedback on clarity,
 ```
 debrief-ai/
 ├── backend/          ← Node.js + Express API
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   └── server.js
-├── ml-service/       ← Python FastAPI (transcription + AI analysis)
-│   ├── main.py
-│   └── requirements.txt
+├── ml-service/       ← FastAPI (AI + transcription)
 └── frontend/         ← React + Vite + Tailwind
-    └── src/
-        ├── pages/
-        ├── components/
-        └── hooks/
 ```
 
 ---
 
 ## ⚡ Quick Start (3 terminals)
 
-### Prerequisites
+### 🔧 Prerequisites
+
 - Node.js 18+
 - Python 3.9+
 - MongoDB (local or Atlas)
-- Clerk account (free): https://dashboard.clerk.com
+- Clerk account
 
 ---
 
-### 1️⃣ Backend Setup
+### 1️⃣ Backend
 
 ```bash
 cd backend
 npm install
 cp .env.example .env
-# Edit .env — add MONGODB_URI and CLERK_SECRET_KEY
 npm run dev
-# Runs on http://localhost:5000
 ```
 
-### 2️⃣ ML Service Setup
+---
+
+### 2️⃣ ML Service
 
 ```bash
 cd ml-service
 python -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
+venv\Scripts\activate   # Windows
 pip install -r requirements.txt
-cp .env.example .env
-# Optional: add OPENAI_API_KEY for real AI evaluation
 uvicorn main:app --reload --port 8000
-# Runs on http://localhost:8000
 ```
 
-### 3️⃣ Frontend Setup
+---
+
+### 3️⃣ Frontend
 
 ```bash
 cd frontend
 npm install
 cp .env.example .env
-# Edit .env — add VITE_CLERK_PUBLISHABLE_KEY
 npm run dev
-# Runs on http://localhost:5173
 ```
 
 ---
 
-## 🔐 Clerk Setup (5 minutes)
+## 🔐 Authentication Setup
 
-1. Go to https://dashboard.clerk.com → Create application
-2. Choose Email/Password + Google (optional)
-3. Copy **Publishable Key** → paste in `frontend/.env` as `VITE_CLERK_PUBLISHABLE_KEY`
-4. Copy **Secret Key** → paste in `backend/.env` as `CLERK_SECRET_KEY`
+Using **Clerk**
+
+- Add `VITE_CLERK_PUBLISHABLE_KEY` in frontend
+- Add `CLERK_SECRET_KEY` in backend
 
 ---
 
 ## 🧠 AI Modes
 
-| Mode | Setup | Quality |
-|------|-------|---------|
-| **Mock (default)** | No keys needed | Smart deterministic analysis |
-| **OpenAI GPT** | Add `OPENAI_API_KEY` to ml-service/.env | Real AI evaluation |
-| **Whisper** | `pip install openai-whisper torch` | Real transcription |
-
-The app works **fully out of the box** with mock mode — perfect for demos and hackathons.
+| Mode    | Description                   |
+| ------- | ----------------------------- |
+| Mock    | Works without API keys (demo) |
+| OpenAI  | Real AI feedback              |
+| Whisper | Real speech-to-text           |
 
 ---
 
-## 🔄 Flow
+## 🔄 System Architecture
 
 ```
-User uploads audio
-  → Frontend sends to /api/analyze (with Clerk JWT)
-  → Backend verifies JWT, forwards audio to ML service
-  → ML service transcribes + analyzes
-  → Result stored in MongoDB
-  → Dashboard renders cards
+Frontend → Backend → ML Service → Database → Dashboard
 ```
 
 ---
 
-## 🌐 API Endpoints
+## 🌐 API Overview
 
-### Backend (port 5000)
-| Method | Path | Auth | Description |
-|--------|------|------|-------------|
-| POST | /api/analyze | ✅ | Upload audio for analysis |
-| GET  | /api/history | ✅ | Get user's past analyses |
-| GET  | /api/history/:id | ✅ | Get single analysis |
+### Backend
 
-### ML Service (port 8000)
-| Method | Path | Description |
-|--------|------|-------------|
-| POST | /analyze | Analyze audio file |
-| GET  | /health  | Service health + capabilities |
+- POST `/api/analyze`
+- GET `/api/history`
+
+### ML Service
+
+- POST `/analyze`
+- GET `/health`
 
 ---
 
 ## 📦 Tech Stack
 
-| Layer | Tech |
-|-------|------|
-| Frontend | React 18, Vite, Tailwind CSS, Recharts |
-| Auth | Clerk |
-| Backend | Node.js, Express, Mongoose |
-| ML Service | Python, FastAPI, Whisper (optional) |
-| Database | MongoDB |
-| AI | OpenAI GPT-3.5 (optional, falls back to mock) |
+- Frontend: React, Tailwind
+- Backend: Node.js, Express
+- ML: FastAPI, Whisper
+- Database: MongoDB
+- Auth: Clerk
 
 ---
 
-## 🏆 Hackathon Tips
+## 🎯 Use Case
 
-- Mock mode works without any paid API keys
-- MongoDB Atlas free tier works perfectly
-- Deploy backend to Railway, ML service to Render, frontend to Vercel
-- For demo: record a ~60 second answer to "Tell me about a challenge you overcame"
+- Students preparing for placements
+- Mock interview practice
+- Communication improvement
+
+---
+
+## 🏆 Hackathon Edge
+
+- ✅ Works without paid APIs (mock mode)
+- ⚡ Fast setup
+- 📊 Real-world impact
+- 🎯 Clear problem-solution fit
+
+---
+
+## 🎥 Demo Suggestion
+
+Record answer for:
+
+> “Tell me about a challenge you overcame”
+
+Upload → Show AI feedback → Explain insights
+
+---
+
+## 👥 Team
+
+- Team Code Crafters
+
+---
+
+## 📌 Future Scope
+
+- Video interview analysis
+- Emotion detection
+- Resume + interview alignment
+- Company-specific feedback
+
+---
+
+## ⭐ If you like this project, give it a star!
